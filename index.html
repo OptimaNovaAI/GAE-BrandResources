@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UBS Personal Brand + Networking Dashboard</title>
+<style>
+
+    :root {
+      --bg: #ffffff;
+      --ink: #0a0b0d;
+      --muted: #4b5563;
+      --accent: #004E98;
+      --soft: #EEF2F7;
+      --card: #FAFBFC;
+      --border: #E5E7EB;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--ink); background: var(--bg); line-height: 1.5;
+    }
+    header {
+      padding: 20px 24px; background: var(--soft); border-bottom: 1px solid var(--border);
+    }
+    header h1 { margin: 0 0 4px 0; font-size: 20px; }
+    header p { margin: 0; color: var(--muted); font-size: 14px; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 20px 24px; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 16px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab {
+      padding: 8px 12px; border: 1px solid var(--border); background: var(--card); border-radius: 6px; cursor: pointer;
+      font-size: 14px;
+    }
+    .tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .search { flex: 1 1 200px; display: flex; gap: 8px; }
+    .search input {
+      width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+    .card {
+      border: 1px solid var(--border); padding: 14px; border-radius: 8px; background: var(--card);
+    }
+    .card h3 { margin: 0 0 6px 0; font-size: 15px; color: var(--accent); }
+    .card p { margin: 0 0 8px 0; }
+    .btn {
+      padding: 6px 10px; border: 1px solid var(--border); border-radius: 6px; background: #fff; font-size: 13px;
+      cursor: pointer;
+    }
+    .btn.copy { border-color: var(--accent); color: var(--accent); }
+    .section { margin-top: 24px; }
+    .section h2 { font-size: 18px; margin: 0 0 10px 0; }
+    .list { padding-left: 18px; }
+    .list li { margin: 5px 0; }
+    .generator {
+      border: 1px solid var(--border); padding: 14px; border-radius: 8px; background: var(--card);
+      display: grid; gap: 10px;
+    }
+    .generator label { font-size: 13px; color: var(--muted); }
+    .generator input, .generator select, .generator textarea {
+      width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px;
+    }
+    .output {
+      border: 1px dashed var(--border); padding: 10px; border-radius: 6px; background: #fff; min-height: 44px;
+    }
+    footer {
+      padding: 20px 24px; color: var(--muted); font-size: 12px; border-top: 1px solid var(--border);
+      margin-top: 24px;
+    }
+    .note { font-size: 13px; color: var(--muted); }
+    @media print {
+      .tabs, .toolbar, .btn { display: none !important; }
+      header, footer { background: #fff; border: 0; }
+      .card { page-break-inside: avoid; }
+    }
+    
+</style>
+</head>
+<body>
+<header>
+  <h1>UBS Personal Brand + Networking Dashboard</h1>
+  <p>Examples by division, a networking playbook, scripts, and a simple generator. Works offline. Print to PDF if needed.</p>
+</header>
+
+<div class="container">
+  <div class="toolbar">
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-target="brand">Brand Statements</button>
+      <button class="tab" data-target="networking">Networking Playbook</button>
+      <button class="tab" data-target="templates">Templates</button>
+      <button class="tab" data-target="generator">Statement Generator</button>
+    </div>
+    <div class="search">
+      <input id="filter" type="text" placeholder="Search statements by keyword or division">
+      <button class="btn" onclick="clearFilter()">Clear</button>
+    </div>
+  </div>
+
+  <section id="brand" class="section">
+    <h2>Brand statements by division</h2>
+    <p class="note">Tip: choose one that fits, then add a proof point such as a result or credential. Keep headlines under 220 characters for LinkedIn.</p>
+    <div class="grid" id="brandGrid">
+      
+            <div class="card" data-division="Global Wealth Management / Private Banking" data-text="i help individuals and families align money with life goals. at ubs i build goals-based, risk-managed portfolios and coordinate with tax and estate advisors so clients can make confident decisions.">
+                <h3>Global Wealth Management / Private Banking</h3>
+                <p>I help individuals and families align money with life goals. At UBS I build goals-based, risk-managed portfolios and coordinate with tax and estate advisors so clients can make confident decisions.</p>
+                <button class="btn copy" onclick="copyText(this, 'I help individuals and families align money with life goals. At UBS I build goals-based, risk-managed portfolios and coordinate with tax and estate advisors so clients can make confident decisions.')">Copy</button>
+            </div>
+            
+            <div class="card" data-division="Global Wealth Management / Private Banking" data-text="i am a trusted advisor who simplifies complex markets into clear actions. i partner with clients to protect downside risk, plan for milestones, and keep long-term strategies on track.">
+                <h3>Global Wealth Management / Private Banking</h3>
+                <p>I am a trusted advisor who simplifies complex markets into clear actions. I partner with clients to protect downside risk, plan for milestones, and keep long-term strategies on track.</p>
+                <button class="btn copy" onclick="copyText(this, 'I am a trusted advisor who simplifies complex markets into clear actions. I partner with clients to protect downside risk, plan for milestones, and keep long-term strategies on track.')">Copy</button>
+            </div>
+            
+            <div class="card" data-division="Global Wealth Management / Private Banking" data-text="i focus on multi-generational planning. i guide families through liquidity events, education funding, and legacy conversations so wealth supports values across decades.">
+                <h3>Global Wealth Management / Private Banking</h3>
+                <p>I focus on multi-generational planning. I guide families through liquidity events, education funding, and legacy conversations so wealth supports values across decades.</p>
+                <button class="btn copy" onclick="copyText(this, 'I focus on multi-generational planning. I guide families through liquidity events, education funding, and legacy conversations so wealth supports values across decades.')">Copy</button>
+            </div>
+            
+            <div class="card" data-division="Global Wealth Management / Private Banking" data-text="i lead with listening. i translate client priorities into disciplined investment policy and proactive service so clients feel informed, prepared, and at ease.">
+                <h3>Global Wealth Management / Private Banking</h3>
+                <p>I lead with listening. I translate client priorities into disciplined investment policy and proactive service so clients feel informed, prepared, and at ease.</p>
+                <button class="btn copy" onclick="copyText(this, 'I lead with listening. I translate client priorities into disciplined investment policy and proactive service so clients feel informed, prepared, and at ease.')">Copy</button>
+            </div>
+            
+
+            <div class="card" data-division="Investment Banking / Capital Markets" data-text="i partner with leaders to unlock capital and strategic options. at ubs i align sector insight, transaction discipline, and tight execution to help clients grow and transform.">
+                <h3>Investment Banking / Capital Markets</h3>
+                <p>I partner with leaders to unlock capital and strategic options. At UBS I align sector insight, transaction discipline, and tight execution to help clients grow and transform.</p>
+                <button class="btn copy" onclick="copyText(this, 'I partner with leaders to unlock capital and strategic options. At UBS I align sector insight, transaction discipline, and tight execution to help clients grow and transform.')">Copy</button>
+            </div>
+            
+            <div class="card" data-division="Investment Banking / Capital Markets" data-text="i advise on mergers, acquisitions, and financing with a focus on quality of earnings, valuation drivers, and stakeholder alignment so deals create durable value.">
+                <h3>Investment Banking / Capital Markets</h3>
+                <p>I advise on mergers, acquisitions, and financing with a focus on quality of earnings, valuation drivers, and stakeholder alignment so deals create durable value.</p>
+                <button class="btn copy" onclick="copyText(this, 'I advise on mergers, acquisitions, and financing with a focus on quality of earnings, valuation drivers, and stakeholder alignment so deals create durable value.')">Copy</button>
+            </div>
+            
+            <div class="card" data-division="Investment Banking / Capital Markets" data-text="i connect issuers and investors with transparent process and crisp storytelling. my work turns business fundamentals into market-ready offerings.">
+                <h3>Investment Banking / Capital Markets</h3>
+                <p>I connect issuers and investors with transparent process and crisp storytelling. My work turns business fundamentals into market-ready offerings.</p>
+                <button class="btn copy" onclick="copyText(this, 'I connect issuers and investors with transparent process and crisp storytelling. My work turns business fundamentals into market-ready offerings.')">Copy</button>
+            </div>
+            
+            <div class="card" data-division="Investment Banking / Capital Markets" data-text="i thrive in high-stakes timelines. i manage workstreams, model scenarios, and anticipate roadblocks so management can decide with speed and clarity.">
+                <h3>Investment Banking / Capital Markets</h3>
+                <p>I thrive in high-stakes timelines. I manage workstreams, model scenarios, and anticipate roadblocks so management can decide with speed and clarity.</p>
+                <button class="btn copy" onclick="copyText(this, 'I thrive in high-stakes timelines. I manage workstreams, model scenarios, and anticipate roadblocks so management can decide with speed and clarity.')">Copy</button>
+            </div>
+            
+
+            <div class="card" data-division="Asset Management" data-text="i design institutional strategies that balance return, risk, and stewardship. at ubs i combine research, portfolio construction, and client education to meet mandate objectives.">
+                <h3>Asset Management</h3>
+                <p>I design institutional strategies that balance return, risk, and stewardship. At UBS I combine research, portfolio construction, and client education to meet mandate objectives.</p>
+                <button class="btn copy" onclick="copyText(this, 'I design institutional strategies that balance return, risk, and stewardship. At UBS I combine research, portfolio construction, and client education to meet mandate objectives.')">Copy</button>
+            </div>
+            
+            <div class="card" data-division="Asset Management" data-text="i translate macro themes and bottom-up research into repeatable processes. my focus is discipline, transparency, and fit to client policy guidelines.">
+                <h3>Asset Management</h3>
+                <p>I translate macro themes and bottom-up research into repeatable processes. My focus is discipline, transparency, and fit to client policy guidelines.</p>
+                <button class="btn copy" onclick="copyText(this, 'I translate macro themes and bottom-up research into repeatable processes. My focus is discipline, transparency, and fit to client policy guidelines.')">Copy</button>
+            </div>
+            
+            <div class="card" data-division="Asset Management" data-text="i collaborate with consultants and cios to solve real constraints such as tracking error, liquidity, and cost so portfolios can do their job across cycles.">
+                <h3>Asset Management</h3>
+                <p>I collaborate with consultants and CIOs to solve real constraints such as tracking error, liquidity, and cost so portfolios can do their job across cycles.</p>
+                <button class="btn copy" onclick="copyText(this, 'I collaborate with consultants and CIOs to solve real constraints such as tracking error, liquidity, and cost so portfolios can do their job across cycles.')">Copy</button>
+            </div>
+            
+            <div class="card" data-division="Asset Management" data-text="i am committed to responsible investing. i integrate material esg factors where relevant and communicate the investment rationale plainly.">
+                <h3>Asset Management</h3>
+                <p>I am committed to responsible investing. I integrate material ESG factors where relevant and communicate the investment rationale plainly.</p>
+                <button class="btn copy" onclick="copyText(this, 'I am committed to responsible investing. I integrate material ESG factors where relevant and communicate the investment rationale plainly.')">Copy</button>
+            </div>
+            
+
+            <div class="card" data-division="Risk, Compliance, and Legal" data-text="i safeguard trust. at ubs i build and monitor controls that enable innovation while meeting regulatory requirements and protecting clients and the firm.">
+                <h3>Risk, Compliance, and Legal</h3>
+                <p>I safeguard trust. At UBS I build and monitor controls that enable innovation while meeting regulatory requirements and protecting clients and the firm.</p>
+                <button class="btn copy" onclick="copyText(this, 'I safeguard trust. At UBS I build and monitor controls that enable innovation while meeting regulatory requirements and protecting clients and the firm.')">Copy</button>
+            </div>
+            
+            <div class="card" data-division="Risk, Compliance, and Legal" data-text="i turn policy into everyday practice. i coach teams on suitability, data privacy, and conduct so good decisions become automatic.">
+                <h3>Risk, Compliance, and Legal</h3>
+                <p>I turn policy into everyday practice. I coach teams on suitability, data privacy, and conduct so good decisions become automatic.</p>
+                <button class="btn copy" onclick="copyText(this, 'I turn policy into everyday practice. I coach teams on suitability, data privacy, and conduct so good decisions become automatic.')">Copy</button>
+            </div>
+            
+            <div class="card" data-division="Risk, Compliance, and Legal" data-text="i am a risk translator. i quantify exposure, explain tradeoffs, and propose practical mitigations so business leaders can move forward safely.">
+                <h3>Risk, Compliance, and Legal</h3>
+                <p>I am a risk translator. I quantify exposure, explain tradeoffs, and propose practical mitigations so business leaders can move forward safely.</p>
+                <button class="btn copy" onclick="copyText(this, 'I am a risk translator. I quantify exposure, explain tradeoffs, and propose practical mitigations so business leaders can move forward safely.')">Copy</button>
+            </div>
+            
+            <div class="card" data-division="Risk, Compliance, and Legal" data-text="i cultivate a speak-up culture. i make it easy to flag issues early and resolve them quickly.">
+                <h3>Risk, Compliance, and Legal</h3>
+                <p>I cultivate a speak-up culture. I make it easy to flag issues early and resolve them quickly.</p>
+                <button class="btn copy" onclick="copyText(this, 'I cultivate a speak-up culture. I make it easy to flag issues early and resolve them quickly.')">Copy</button>
+            </div>
+            
+
+            <div class="card" data-division="Operations and Client Services" data-text="i deliver operational excellence clients can feel. at ubs i streamline processes, reduce errors, and communicate clearly so every interaction builds trust.">
+                <h3>Operations and Client Services</h3>
+                <p>I deliver operational excellence clients can feel. At UBS I streamline processes, reduce errors, and communicate clearly so every interaction builds trust.</p>
+                <button class="btn copy" onclick="copyText(this, 'I deliver operational excellence clients can feel. At UBS I streamline processes, reduce errors, and communicate clearly so every interaction builds trust.')">Copy</button>
+            </div>
+            
+            <div class="card" data-division="Operations and Client Services" data-text="i fix friction. i map workflows, remove handoffs, and automate routine steps so teams gain speed and clients gain confidence.">
+                <h3>Operations and Client Services</h3>
+                <p>I fix friction. I map workflows, remove handoffs, and automate routine steps so teams gain speed and clients gain confidence.</p>
+                <button class="btn copy" onclick="copyText(this, 'I fix friction. I map workflows, remove handoffs, and automate routine steps so teams gain speed and clients gain confidence.')">Copy</button>
+            </div>
+            
+            <div class="card" data-division="Operations and Client Services" data-text="i measure what matters such as cycle time, first-contact resolution, and client satisfaction, then use the data to drive continuous improvement.">
+                <h3>Operations and Client Services</h3>
+                <p>I measure what matters such as cycle time, first-contact resolution, and client satisfaction, then use the data to drive continuous improvement.</p>
+                <button class="btn copy" onclick="copyText(this, 'I measure what matters such as cycle time, first-contact resolution, and client satisfaction, then use the data to drive continuous improvement.')">Copy</button>
+            </div>
+            
+            <div class="card" data-division="Operations and Client Services" data-text="i connect the front, middle, and back office so promises made become promises kept.">
+                <h3>Operations and Client Services</h3>
+                <p>I connect the front, middle, and back office so promises made become promises kept.</p>
+                <button class="btn copy" onclick="copyText(this, 'I connect the front, middle, and back office so promises made become promises kept.')">Copy</button>
+            </div>
+            
+
+            <div class="card" data-division="Technology, Data, and AI" data-text="i bridge finance and technology. at ubs i deliver secure, scalable systems that improve decision-making and client experience.">
+                <h3>Technology, Data, and AI</h3>
+                <p>I bridge finance and technology. At UBS I deliver secure, scalable systems that improve decision-making and client experience.</p>
+                <button class="btn copy" onclick="copyText(this, 'I bridge finance and technology. At UBS I deliver secure, scalable systems that improve decision-making and client experience.')">Copy</button>
+            </div>
+            
+            <div class="card" data-division="Technology, Data, and AI" data-text="i turn data into decisions. i build reliable pipelines, clear dashboards, and model governance so leaders trust the numbers.">
+                <h3>Technology, Data, and AI</h3>
+                <p>I turn data into decisions. I build reliable pipelines, clear dashboards, and model governance so leaders trust the numbers.</p>
+                <button class="btn copy" onclick="copyText(this, 'I turn data into decisions. I build reliable pipelines, clear dashboards, and model governance so leaders trust the numbers.')">Copy</button>
+            </div>
+            
+            <div class="card" data-division="Technology, Data, and AI" data-text="i ship pragmatic ai. i automate high-volume tasks, reduce manual risk, and free colleagues to focus on complex client work.">
+                <h3>Technology, Data, and AI</h3>
+                <p>I ship pragmatic AI. I automate high-volume tasks, reduce manual risk, and free colleagues to focus on complex client work.</p>
+                <button class="btn copy" onclick="copyText(this, 'I ship pragmatic AI. I automate high-volume tasks, reduce manual risk, and free colleagues to focus on complex client work.')">Copy</button>
+            </div>
+            
+            <div class="card" data-division="Technology, Data, and AI" data-text="i champion resilient architecture and cyber hygiene so innovation does not outpace protection.">
+                <h3>Technology, Data, and AI</h3>
+                <p>I champion resilient architecture and cyber hygiene so innovation does not outpace protection.</p>
+                <button class="btn copy" onclick="copyText(this, 'I champion resilient architecture and cyber hygiene so innovation does not outpace protection.')">Copy</button>
+            </div>
+            
+
+            <div class="card" data-division="Corporate Functions: HR, Finance, Communications, Marketing" data-text="i attract and grow talent that moves the business. at ubs i align hiring, learning, and performance with strategy so teams can excel.">
+                <h3>Corporate Functions: HR, Finance, Communications, Marketing</h3>
+                <p>I attract and grow talent that moves the business. At UBS I align hiring, learning, and performance with strategy so teams can excel.</p>
+                <button class="btn copy" onclick="copyText(this, 'I attract and grow talent that moves the business. At UBS I align hiring, learning, and performance with strategy so teams can excel.')">Copy</button>
+            </div>
+            
+            <div class="card" data-division="Corporate Functions: HR, Finance, Communications, Marketing" data-text="i tell the firm’s story with clarity. i craft messages that are accurate, human, and aligned with our clients’ interests.">
+                <h3>Corporate Functions: HR, Finance, Communications, Marketing</h3>
+                <p>I tell the firm’s story with clarity. I craft messages that are accurate, human, and aligned with our clients’ interests.</p>
+                <button class="btn copy" onclick="copyText(this, 'I tell the firm’s story with clarity. I craft messages that are accurate, human, and aligned with our clients’ interests.')">Copy</button>
+            </div>
+            
+            <div class="card" data-division="Corporate Functions: HR, Finance, Communications, Marketing" data-text="i allocate resources with discipline. i bring financial rigor and scenario planning so leaders see tradeoffs before they decide.">
+                <h3>Corporate Functions: HR, Finance, Communications, Marketing</h3>
+                <p>I allocate resources with discipline. I bring financial rigor and scenario planning so leaders see tradeoffs before they decide.</p>
+                <button class="btn copy" onclick="copyText(this, 'I allocate resources with discipline. I bring financial rigor and scenario planning so leaders see tradeoffs before they decide.')">Copy</button>
+            </div>
+            
+            <div class="card" data-division="Corporate Functions: HR, Finance, Communications, Marketing" data-text="i build internal communities that share knowledge, celebrate wins, and accelerate collaboration.">
+                <h3>Corporate Functions: HR, Finance, Communications, Marketing</h3>
+                <p>I build internal communities that share knowledge, celebrate wins, and accelerate collaboration.</p>
+                <button class="btn copy" onclick="copyText(this, 'I build internal communities that share knowledge, celebrate wins, and accelerate collaboration.')">Copy</button>
+            </div>
+            
+    </div>
+  </section>
+
+  <section id="networking" class="section" style="display:none">
+    <h2>Networking playbook</h2>
+    <h3>Core principles</h3>
+    <ul class="list"><li>Value first, lead with a useful insight, introduction, or resource.</li><li>Be specific, one topic, one ask, one next step.</li><li>Consistency beats intensity, small actions every week compound.</li><li>Reciprocity, give two deposits for every withdrawal.</li><li>Visibility with credibility, show your work and avoid performance claims.</li></ul>
+
+    <h3>7-day networking sprint</h3>
+    <ul class="list"><li>Day 1: Map 12 names, 4 bonds, 4 bridges, 4 linkages. Prioritize 5 for this week.</li><li>Day 2: Post a short insight on LinkedIn tied to your role. Tag an internal group if policy allows.</li><li>Day 3: Send two value-first notes to priority contacts. Share a resource or offer help on a project.</li><li>Day 4: Book one 20-minute coffee chat. Use the 5-15-5 agenda: 5 minutes rapport, 15 minutes their goals, 5 minutes next steps.</li><li>Day 5: Amplify a colleague’s work. Comment thoughtfully or share internally with credit.</li><li>Day 6: Capture lessons from the week. Write three bullets you can reuse as future posts.</li><li>Day 7: Review your pipeline. Choose next week’s 5 names and schedule touchpoints.</li></ul>
+
+    <h3>Days 1-30, Foundation</h3><ul class='list'><li>Clarify your brand statement and proof points. Update LinkedIn per policy.</li><li>Identify a sponsor, a mentor, and three peers in adjacent teams.</li><li>Join two internal communities. Introduce yourself with a one-line promise and how you can help.</li></ul>
+<h3>Days 31-60, Momentum</h3><ul class='list'><li>Ship one insight per week and one helpful resource to your network.</li><li>Host a 30-minute learning huddle on a relevant topic and invite cross-functional partners.</li><li>Volunteer for one visible project that aligns with your next role.</li></ul>
+<h3>Days 61-90, Leverage</h3><ul class='list'><li>Ask for warm introductions to two stakeholders you want to learn from.</li><li>Share a one-page summary of a project outcome, highlight impact and lessons.</li><li>Request feedback from your manager on readiness for the next scope level and the three gaps to close.</li></ul>
+
+    <div class="section">
+      <h3>Scoreboard</h3>
+      <ul class="list"><li>Weekly: 5 quality touchpoints, 1 coffee chat, 1 insight shared, 2 value deposits.</li><li>Monthly: 1 visible contribution outside your immediate team, 2 new warm connections.</li><li>Quarterly: 1 sponsor-level relationship actively engaged, 1 skills milestone toward next role.</li></ul>
+    </div>
+
+    <p class="note">Reminder: follow firm policies on social, communications, and confidentiality.</p>
+  </section>
+
+  <section id="templates" class="section" style="display:none">
+    <h2>Outreach scripts and AI prompts</h2>
+    <div class="grid">
+      
+        <div class="card">
+            <h3>Reconnection</h3>
+            <p>Hi [Name], I enjoyed our chat at [event]. I pulled together a one-page note on [topic] that may help with [their goal]. Happy to trade notes or be a sounding board.</p>
+            <button class="btn copy" onclick="copyText(this, 'Hi [Name], I enjoyed our chat at [event]. I pulled together a one-page note on [topic] that may help with [their goal]. Happy to trade notes or be a sounding board.')">Copy</button>
+        </div>
+        
+        <div class="card">
+            <h3>New Contact via Mutual</h3>
+            <p>Hi [Name], [Mutual] thought we should meet given your work on [topic]. I can share a quick resource on [relevant problem]. Open to a 20-minute chat next week?</p>
+            <button class="btn copy" onclick="copyText(this, 'Hi [Name], [Mutual] thought we should meet given your work on [topic]. I can share a quick resource on [relevant problem]. Open to a 20-minute chat next week?')">Copy</button>
+        </div>
+        
+        <div class="card">
+            <h3>Mentorship Ask</h3>
+            <p>Hi [Name], I admire how you navigated [situation]. I am working toward [goal]. Would you be open to a quarterly 20-minute check-in so I can learn from your approach?</p>
+            <button class="btn copy" onclick="copyText(this, 'Hi [Name], I admire how you navigated [situation]. I am working toward [goal]. Would you be open to a quarterly 20-minute check-in so I can learn from your approach?')">Copy</button>
+        </div>
+        
+        <div class="card">
+            <h3>Internal Sponsor</h3>
+            <p>Hi [Name], I am focused on [team priority] and have delivered [brief result]. I would value your perspective on where I can contribute on higher-impact work this quarter.</p>
+            <button class="btn copy" onclick="copyText(this, 'Hi [Name], I am focused on [team priority] and have delivered [brief result]. I would value your perspective on where I can contribute on higher-impact work this quarter.')">Copy</button>
+        </div>
+        
+        <div class="card">
+            <h3>After Event Follow-up</h3>
+            <p>Hi [Name], your point on [insight] stuck with me. I drafted a short summary with three actions teams can take. If useful I can share it and get your feedback.</p>
+            <button class="btn copy" onclick="copyText(this, 'Hi [Name], your point on [insight] stuck with me. I drafted a short summary with three actions teams can take. If useful I can share it and get your feedback.')">Copy</button>
+        </div>
+        
+        <div class="card">
+            <h3>Warm Introduction Template</h3>
+            <p>Hi [A] and [B], you are both tackling [topic] from different angles. Thought a quick connection could help. No action needed now. If you chat I am happy to host a brief huddle.</p>
+            <button class="btn copy" onclick="copyText(this, 'Hi [A] and [B], you are both tackling [topic] from different angles. Thought a quick connection could help. No action needed now. If you chat I am happy to host a brief huddle.')">Copy</button>
+        </div>
+        
+    </div>
+    <div class="section">
+      <h3>AI prompts to accelerate your work</h3>
+      <div class="grid">
+        <div class="card">
+            <p>Refine this personal brand statement for clarity and brevity. Keep it under 220 characters. Voice: professional, trustworthy, client-focused. Statement: [paste].</p>
+            <button class="btn copy" onclick="copyText(this, 'Refine this personal brand statement for clarity and brevity. Keep it under 220 characters. Voice: professional, trustworthy, client-focused. Statement: [paste].')">Copy</button>
+        </div>
+        
+        <div class="card">
+            <p>Draft three LinkedIn post ideas that support this brand statement. Each should include a one-sentence insight and a question for engagement. Brand statement: [paste].</p>
+            <button class="btn copy" onclick="copyText(this, 'Draft three LinkedIn post ideas that support this brand statement. Each should include a one-sentence insight and a question for engagement. Brand statement: [paste].')">Copy</button>
+        </div>
+        
+        <div class="card">
+            <p>Write a value-first outreach message to [role] about [topic]. Include a specific resource I can share and a single next step. 120 words or less.</p>
+            <button class="btn copy" onclick="copyText(this, 'Write a value-first outreach message to [role] about [topic]. Include a specific resource I can share and a single next step. 120 words or less.')">Copy</button>
+        </div>
+        
+        <div class="card">
+            <p>Turn these three bullets into a concise project impact summary. Focus on the problem, action, and result. Keep to 80 words.</p>
+            <button class="btn copy" onclick="copyText(this, 'Turn these three bullets into a concise project impact summary. Focus on the problem, action, and result. Keep to 80 words.')">Copy</button>
+        </div>
+        </div>
+    </div>
+  </section>
+
+  <section id="generator" class="section" style="display:none">
+    <h2>Personal brand statement generator</h2>
+    <div class="generator">
+      <div>
+        <label for="dept">Division</label>
+        <select id="dept"><option>Global Wealth Management / Private Banking</option><option>Investment Banking / Capital Markets</option><option>Asset Management</option><option>Risk, Compliance, and Legal</option><option>Operations and Client Services</option><option>Technology, Data, and AI</option><option>Corporate Functions: HR, Finance, Communications, Marketing</option></select>
+      </div>
+      <div>
+        <label for="aud">Audience</label>
+        <input id="aud" placeholder="e.g., high-net-worth families, CFOs, institutional investors">
+      </div>
+      <div>
+        <label for="result">Result</label>
+        <input id="result" placeholder="e.g., preserve and grow wealth, execute strategic transactions">
+      </div>
+      <div>
+        <label for="how">How you do it</label>
+        <input id="how" placeholder="e.g., disciplined portfolios, sector insight and tight execution">
+      </div>
+      <div>
+        <label for="proof">Proof point</label>
+        <input id="proof" placeholder="e.g., CFA charterholder, delivered 18 percent cost reduction">
+      </div>
+      <div>
+        <button class="btn" onclick="generate()">Generate</button>
+        <button class="btn copy" onclick="copyGenerated()">Copy</button>
+      </div>
+      <div class="output" id="out"></div>
+      <p class="note">Template: I help [audience] achieve [result]. At UBS I deliver through [how], backed by [proof].</p>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <p>Prepared for the UBS cohort. Created by Joe Paul. For questions or updates, contact Ingrid or Joe.</p>
+</footer>
+
+<script>
+// Tabs
+document.querySelectorAll('.tab').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.tab').forEach(function(b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    document.querySelectorAll('section.section').forEach(function(sec) { sec.style.display = 'none'; });
+    var target = btn.getAttribute('data-target');
+    document.getElementById(target).style.display = '';
+  });
+});
+
+// Search filter
+var filterInput = document.getElementById('filter');
+filterInput.addEventListener('input', function() {
+  var q = filterInput.value.toLowerCase().trim();
+  var cards = document.querySelectorAll('#brandGrid .card');
+  cards.forEach(function(card) {
+    var text = card.getAttribute('data-text');
+    var divn = card.getAttribute('data-division').toLowerCase();
+    var show = q === '' || text.indexOf(q) > -1 || divn.indexOf(q) > -1;
+    card.style.display = show ? '' : 'none';
+  });
+});
+function clearFilter() {
+  filterInput.value = '';
+  var ev = new Event('input');
+  filterInput.dispatchEvent(ev);
+}
+
+// Copy
+function copyText(el, text) {
+  try {
+    navigator.clipboard.writeText(text);
+    el.textContent = 'Copied';
+    setTimeout(function() { el.textContent = 'Copy'; }, 1200);
+  } catch(e) {
+    alert('Copy failed, please select and copy manually.');
+  }
+}
+
+// Generator
+function generate() {
+  var aud = document.getElementById('aud').value.trim();
+  var res = document.getElementById('result').value.trim();
+  var how = document.getElementById('how').value.trim();
+  var proof = document.getElementById('proof').value.trim();
+  var dept = document.getElementById('dept').value;
+  var parts = [];
+  if(aud) parts.push('I help ' + aud + ' achieve ' + res + '.');
+  else parts.push('I help clients achieve ' + res + '.');
+  parts.push('At UBS I deliver through ' + how + '.');
+  if(proof) parts.push('Backed by ' + proof + '.');
+  var out = parts.join(' ');
+  document.getElementById('out').textContent = out;
+}
+function copyGenerated() {
+  var out = document.getElementById('out').textContent;
+  if(!out) return;
+  navigator.clipboard.writeText(out);
+}
+</script>
+</body>
+</html>
